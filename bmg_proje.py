@@ -1,0 +1,142 @@
+while True:
+    desen = input("Lutfen olusturmak istediğiniz deseni giriniz(Lütfen seçenekler arasindan seçiniz):\n1-Satranc Deseni\n2-Bayrak Deseni\n3-Gradyan Gecis\nSeçiminiz: ")
+    secim = desen.lower().strip() # .strip() başta ve sonda yazılan boşlukları temizler
+                                  # .lower() büyük veya küçük harf duyarlılığını ortadan kaldırır
+
+    if (secim == "satranc deseni"):
+        break
+    elif(secim == "bayrak deseni"):
+        while True:
+            cizgi= input("Lutfen yatay veya dikey cizgi seciniz(Y/D): ")
+            secim2 = cizgi.lower().strip()
+            if(secim2 == "y" or secim2 == "d"):
+                break #1. break: İçteki döngüyü bitirir
+            else:
+                print("Lutfen Y veya D giriniz!")
+        break # 2. break: Dışdaki döngüyü bitirir
+
+    elif (secim == "gradyan gecis"):
+        while True:
+            gecis = input("Lutfen yatay veya dikey gecis seciniz(Y/D): ")
+            secim3 = gecis.lower().strip()
+            if(secim3 == "y" or secim3 == "d"):
+                break # İçteki döngüyü bitirir
+            else:
+                print("Lutfen Y veya D giriniz!")
+        break #Dıştaki dıştaki döngüyü bitirir
+    else:
+        print("Lutfen gecerli bir desen seciniz!") #En başta sunduğumuz seçeneklerden biri yazılmazsa geçerli bir tane yazılmasını söyler.
+    
+while True:
+    boyut = input("Lutfen gorsel boyutunu giriniz (Örn: 500x500): ")
+    try:  #Kod bir geri değer döndüreceği için yanlış bir değer girildiğinde çökmemesi için try-except yapısını kullandık.
+        genislik, yukseklik = map(int,boyut.lower().split("x"))
+        if genislik > 0 and yukseklik > 0:
+            break
+        else:
+            print("Sifirdan buyuk sayilar giriniz!") #Yanlış bir değer girildiğinde ValueError hatası vererek uygulamanın çökmesini engelledik
+    except ValueError:
+        print("Hatalı format! Lütfen araya 'x' koyarak yazın (Örn: 500x500)")
+
+def renk_al(sira): #Her seferinde bütün döngülerde kullanılacak renkleri ayrı ayrı yazmak yerine bir fonksiyonda topladık.
+    while True:
+            try:
+               girdi = input(f"Lutfen kullanılacak {sira}. rengin RGB degerlerini arada bosluk birakarak giriniz: ")
+               r, g, b = map(int,girdi.split(" "))
+               if (0 <= r <= 255 and 0 <= g <= 255 and 0 <= b <= 255):
+                   return r,g,b
+               else:
+                   print("Hata: RGB degerleri 0 ile 255 arasinda olmalidir!")
+            except ValueError:
+                print( "Hatali formatta giris yapildi! Lutfen araya bosluk koyarak 3 adet sayi giriniz (Ornek: 255 150 0)")
+
+
+if(secim == "satranc deseni"):
+    r1, g1, b1 = renk_al(1)
+    r2, g2, b2 = renk_al(2)
+
+    kare_genisligi = genislik / 10     #Her karenin 10'a 10'luk olmasını istediğim için genişlik ve yükseklik değerlerini 10'a bölerek 
+    kare_yuksekligi = yukseklik / 10   #kaçar tane kare olacağını hesapladık.
+
+
+    with open("proje.ppm","w",encoding="ascii", newline="\n") as dosya: #ppm formatında bir dosya oluşturduk.
+        dosya.write("P3\n")
+        dosya.write(f"{genislik} {yukseklik}\n")  #En başta kullanıcıdan aldığımız genişlik ve yükseklik değerlerini ppm dosyasının boyutu olarak verdik.
+        dosya.write("255\n")
+
+        for satir in range(yukseklik):
+            for sutun in range(genislik):
+                if((satir // kare_yuksekligi)+ (sutun // kare_genisligi)) % 2 == 0: #Dosyanın satır ve sütun uzunluklarının her bir pixel toplamları çift olan her değerde beyaz, tek olanlarda siyah renk oluşturduk  
+                    dosya.write(f"{r1} {g1} {b1} ") # Beyaz piksel (R G B)
+                else:
+                    dosya.write(f"{r2} {g2} {b2} ") #Sİyah piksel (R G B)
+            dosya.write("\n") 
+
+elif (secim == "bayrak deseni"):
+    r1, g1, b1 = renk_al(1)
+    r2, g2, b2 = renk_al(2)
+    r3, g3, b3 = renk_al(3)
+
+    serit_genisligi = genislik / 3  #Deseni üç farklı renkteki eşit genişliklerde/yüksekliklerde çizgiler ile yapmak istediğimiz için genişliği ve yüksekliği 3'e böldük
+    serit_yuksekligi = yukseklik / 3
+
+    if(secim2 == "d"):
+        with open("proje.ppm","w",encoding="ascii", newline="\n") as dosya:
+            dosya.write("P3\n")
+            dosya.write(f"{genislik} {yukseklik}\n")
+            dosya.write("255\n")
+
+            for satir in range(yukseklik):
+                for sutun in range(genislik):
+                    if sutun // serit_genisligi == 0:
+                        dosya.write(f"{r1} {g1} {b1} ")
+                    elif sutun // serit_genisligi == 1:
+                        dosya.write(f"{r2} {g2} {b2} ")
+                    else:
+                        dosya.write(f"{r3} {g3} {b3} ")
+
+                dosya.write("\n") # Bir satırdaki tüm pikseller bitince aynı satırdan devam etmemesi için "\n" ile alt satıra geçtik
+    else:
+        with open("proje.ppm","w",encoding="ascii", newline="\n") as dosya: 
+                    dosya.write("P3\n")
+                    dosya.write(f"{genislik} {yukseklik}\n")
+                    dosya.write("255\n")
+        
+                    for satir in range(yukseklik):
+                        for sutun in range(genislik):
+                            if satir // serit_yuksekligi == 0:
+                                dosya.write(f"{r1} {g1} {b1} ")
+                            elif satir // serit_yuksekligi == 1:
+                                dosya.write(f"{r2} {g2} {b2} ")
+                            else:
+                                dosya.write(f"{r3} {g3} {b3} ")
+        
+                        dosya.write("\n") # Bir satırdaki tüm pikseller bitince aynı satırdan devam etmemesi için "\n" ile alt satıra geçtik
+
+
+#Doğrusal Enterpolasyon (Linear Interpolation - LERP)
+
+elif (secim == "gradyan gecis"):
+    r1, g1, b1 = renk_al(1)
+    r2, g2, b2 = renk_al(2)
+
+    with open("proje.ppm","w",encoding="ascii", newline="\n") as dosya:
+                dosya.write("P3\n")
+                dosya.write(f"{genislik} {yukseklik}\n")
+                dosya.write("255\n")
+
+                for satir in range(yukseklik):
+                    for sutun in range(genislik):
+                        if(secim3 == "y"):
+                            oran = sutun / (genislik-1)  #Soldan sağa gradyan geçiş formülü
+                        else:
+                            oran = satir / (yukseklik-1) #Yukarıdan aşağı gradyan geçiş formülü
+                                 
+                        yeni_r = int(r1 + (r2-r1) * oran) #PPM formatı ondalıklı sayı kabul etmediği için integer a çevirdik
+                        yeni_g = int(g1 + (g2-g1) * oran)
+                        yeni_b = int(b1 + (b2-b1) * oran)
+
+                        dosya.write(f"{yeni_r} {yeni_g} {yeni_b} ")
+
+                    dosya.write("\n")
+
