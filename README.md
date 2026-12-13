@@ -26,7 +26,7 @@ Bu proje; dijital görüntülerin bilgisayar belleğinde piksel ızgarası (rast
 │   └── bmg_proje.py   # PPM görsel üretici Python kaynak kodu
 ├── README.md          # Proje dokümantasyonu
 ├── .gitignore         # Geçici ve yerel rehber dosyalarını hariç tutma kuralları
-└── sunum.pdf          # Konu anlatım sunumu (eklenecek)
+└── sunum.pdf          # Konu anlatım sunumu
 ```
 
 ---

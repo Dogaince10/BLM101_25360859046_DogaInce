@@ -3,5 +3,6 @@
 /Goruntu_ve_Renk_Slayt_Icerigi.pdf
 /Goruntu_ve_Renk_Sunum_Rehberi.pdf
 *.ppm
+*.webp
 __pycache__/
 *.pyc
