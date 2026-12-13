@@ -1,5 +1,5 @@
 while True:
-    desen = input("Lutfen olusturmak istediğiniz deseni giriniz(Lütfen seçenekler arasindan seçiniz):\n1-Satranc Deseni\n2-Bayrak Deseni\n3-Gradyan Gecis\nSeçiminiz: ")
+    desen = input("Lutfen olusturmak istediğiniz deseni giriniz(Lütfen seçenekler arasindan seçiniz):\n1-Satranc Deseni\n2-Bayrak Deseni\n3-Gradyan Gecis\n4-Daire Deseni\nSeçiminiz: ")
     secim = desen.lower().strip() # .strip() başta ve sonda yazılan boşlukları temizler
                                   # .lower() büyük veya küçük harf duyarlılığını ortadan kaldırır
 
@@ -28,6 +28,9 @@ while True:
             else:
                 print("Lutfen Y veya D giriniz!")
         break #Dıştaki döngüyü bitirir
+    elif (secim == "4" or secim == "daire deseni"):
+        secim = "daire deseni"
+        break
     else:
         print("Lutfen gecerli bir desen seciniz!") #En başta sunduğumuz seçeneklerden biri yazılmazsa geçerli bir tane yazılmasını söyler.
     
@@ -143,5 +146,28 @@ elif (secim == "gradyan gecis"):
                         dosya.write(f"{yeni_r} {yeni_g} {yeni_b} ")
 
                     dosya.write("\n")
+
+elif (secim == "daire deseni"):
+    r1, g1, b1 = renk_al(1) # Dairenin rengi
+    r2, g2, b2 = renk_al(2) # Arka plan rengi
+
+    merkez_x = (genislik - 1) / 2 # Görselin yatay merkez noktası
+    merkez_y = (yukseklik - 1) / 2 # Görselin dikey merkez noktası
+    yaricap = min(genislik, yukseklik) / 3 # Görselin kısa kenarına göre orantılı yarıçap
+
+    with open("proje.ppm","w",encoding="ascii", newline="\n") as dosya:
+        dosya.write("P3\n")
+        dosya.write(f"{genislik} {yukseklik}\n")
+        dosya.write("255\n")
+
+        for satir in range(yukseklik):
+            for sutun in range(genislik):
+                mesafe = ((sutun - merkez_x) ** 2 + (satir - merkez_y) ** 2) ** 0.5 # Her pikselin merkeze uzaklığı (Pisagor)
+                if mesafe <= yaricap: # Uzaklık yarıçaptan küçük veya eşitse dairenin içi boyanır
+                    dosya.write(f"{r1} {g1} {b1} ")
+                else:
+                    dosya.write(f"{r2} {g2} {b2} ")
+
+            dosya.write("\n")
 
 print("Gorsel basariyla 'proje.ppm' olarak olusturuldu!")

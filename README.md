@@ -48,7 +48,7 @@ python src/bmg_proje.py
 
 Program çalıştırıldığında sırasıyla sizden şu bilgileri ister:
 
-1. **Desen Seçimi:** `1` (`Satranc Deseni`), `2` (`Bayrak Deseni`) veya `3` (`Gradyan Gecis`)
+1. **Desen Seçimi:** `1` (`Satranc Deseni`), `2` (`Bayrak Deseni`), `3` (`Gradyan Gecis`) veya `4` (`Daire Deseni`)
 2. **Yön Seçimi** *(Bayrak Deseni ve Gradyan Geçiş için)*: Yatay (`Y`) veya Dikey (`D`)
 3. **Görsel Boyutu:** `genislikxyukseklik` formatında pozitif tamsayılar (ör. `500x500` veya `20x20`)
 4. **RGB Renk Değerleri:** Her renk için `0` ile `255` arasında boşlukla ayrılmış 3 adet tamsayı (ör. `255 0 0`)
@@ -62,6 +62,7 @@ Lutfen olusturmak istediğiniz deseni giriniz(Lütfen seçenekler arasindan seç
 1-Satranc Deseni
 2-Bayrak Deseni
 3-Gradyan Gecis
+4-Daire Deseni
 Seçiminiz: 1
 Lutfen gorsel boyutunu giriniz (Örn: 500x500): 20x20
 Lutfen kullanılacak 1. rengin RGB degerlerini arada bosluk birakarak giriniz: 255 255 255
@@ -117,3 +118,9 @@ R G B R G B ...
   - `yeni_g = int(g1 + (g2 - g1) * oran)`
   - `yeni_b = int(b1 + (b2 - b1) * oran)`
 - PPM formatı renk bileşeni olarak yalnızca tamsayı kabul ettiği için elde edilen sonuçlar `int()` ile tam sayıya dönüştürülerek dosyaya yazılır.
+
+#### D. Daire Deseni (`daire deseni`)
+- Kullanıcıdan daire rengi (`1. renk`) ve arka plan rengi (`2. renk`) alınır.
+- Görselin tam ortası merkez koordinatı olarak hesaplanır: `merkez_x = (genislik - 1) / 2`, `merkez_y = (yukseklik - 1) / 2`.
+- Daire yarıçapı, görselin kısa kenarıyla orantılı olarak `yaricap = min(genislik, yukseklik) / 3` biçiminde belirlenir.
+- Her pikselin merkeze olan Öklid uzaklığı Pisagor bağıntısıyla (`((sutun - merkez_x) ** 2 + (satir - merkez_y) ** 2) ** 0.5`) hesaplanır; uzaklık `yaricap` değerinden küçük veya eşitse piksel daire rengiyle, değilse arka plan rengiyle boyanır.
