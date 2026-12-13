@@ -3,9 +3,12 @@ while True:
     secim = desen.lower().strip() # .strip() başta ve sonda yazılan boşlukları temizler
                                   # .lower() büyük veya küçük harf duyarlılığını ortadan kaldırır
 
-    if (secim == "satranc deseni"):
+    # Kullanıcı numara (1, 2, 3) veya Türkçe karakterle yazarsa da kabul edilir
+    if (secim == "1" or secim == "satranc deseni" or secim == "satranç deseni"):
+        secim = "satranc deseni"
         break
-    elif(secim == "bayrak deseni"):
+    elif(secim == "2" or secim == "bayrak deseni"):
+        secim = "bayrak deseni"
         while True:
             cizgi= input("Lutfen yatay veya dikey cizgi seciniz(Y/D): ")
             secim2 = cizgi.lower().strip()
@@ -15,7 +18,8 @@ while True:
                 print("Lutfen Y veya D giriniz!")
         break # 2. break: Dışdaki döngüyü bitirir
 
-    elif (secim == "gradyan gecis"):
+    elif (secim == "3" or secim == "gradyan gecis" or secim == "gradyan geçiş"):
+        secim = "gradyan gecis"
         while True:
             gecis = input("Lutfen yatay veya dikey gecis seciniz(Y/D): ")
             secim3 = gecis.lower().strip()
@@ -23,7 +27,7 @@ while True:
                 break # İçteki döngüyü bitirir
             else:
                 print("Lutfen Y veya D giriniz!")
-        break #Dıştaki dıştaki döngüyü bitirir
+        break #Dıştaki döngüyü bitirir
     else:
         print("Lutfen gecerli bir desen seciniz!") #En başta sunduğumuz seçeneklerden biri yazılmazsa geçerli bir tane yazılmasını söyler.
     
@@ -42,7 +46,7 @@ def renk_al(sira): #Her seferinde bütün döngülerde kullanılacak renkleri ay
     while True:
             try:
                girdi = input(f"Lutfen kullanılacak {sira}. rengin RGB degerlerini arada bosluk birakarak giriniz: ")
-               r, g, b = map(int,girdi.split(" "))
+               r, g, b = map(int,girdi.split()) # .split() birden fazla boşluk girildiğinde de hatasız ayırır
                if (0 <= r <= 255 and 0 <= g <= 255 and 0 <= b <= 255):
                    return r,g,b
                else:
@@ -66,10 +70,10 @@ if(secim == "satranc deseni"):
 
         for satir in range(yukseklik):
             for sutun in range(genislik):
-                if((satir // kare_yuksekligi)+ (sutun // kare_genisligi)) % 2 == 0: #Dosyanın satır ve sütun uzunluklarının her bir pixel toplamları çift olan her değerde beyaz, tek olanlarda siyah renk oluşturduk  
-                    dosya.write(f"{r1} {g1} {b1} ") # Beyaz piksel (R G B)
+                if((satir // kare_yuksekligi)+ (sutun // kare_genisligi)) % 2 == 0: #Dosyanın satır ve sütun uzunluklarının her bir pixel toplamları çift olan her değerde 1. renk, tek olanlarda 2. renk oluşturduk
+                    dosya.write(f"{r1} {g1} {b1} ") # 1. renk piksel (R G B)
                 else:
-                    dosya.write(f"{r2} {g2} {b2} ") #Sİyah piksel (R G B)
+                    dosya.write(f"{r2} {g2} {b2} ") # 2. renk piksel (R G B)
             dosya.write("\n") 
 
 elif (secim == "bayrak deseni"):
@@ -128,9 +132,9 @@ elif (secim == "gradyan gecis"):
                 for satir in range(yukseklik):
                     for sutun in range(genislik):
                         if(secim3 == "y"):
-                            oran = sutun / (genislik-1)  #Soldan sağa gradyan geçiş formülü
+                            oran = sutun / (genislik - 1) if genislik > 1 else 0  #Soldan sağa gradyan geçiş formülü (1 pikselde sıfıra bölme hatasını önler)
                         else:
-                            oran = satir / (yukseklik-1) #Yukarıdan aşağı gradyan geçiş formülü
+                            oran = satir / (yukseklik - 1) if yukseklik > 1 else 0 #Yukarıdan aşağı gradyan geçiş formülü (1 pikselde sıfıra bölme hatasını önler)
                                  
                         yeni_r = int(r1 + (r2-r1) * oran) #PPM formatı ondalıklı sayı kabul etmediği için integer a çevirdik
                         yeni_g = int(g1 + (g2-g1) * oran)
@@ -140,3 +144,4 @@ elif (secim == "gradyan gecis"):
 
                     dosya.write("\n")
 
+print("Gorsel basariyla 'proje.ppm' olarak olusturuldu!")
